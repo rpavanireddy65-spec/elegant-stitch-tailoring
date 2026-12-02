@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elegant Stitch - Tailoring Studio</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#fffaf7;
+    color:#333;
+}
+
+header{
+    background:#4b2435;
+    color:white;
+    padding:20px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+.logo{
+    font-size:27px;
+    font-weight:bold;
+    color:#f5c6a5;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:22px;
+    font-size:15px;
+}
+
+nav a:hover{
+    color:#f5c6a5;
+}
+
+.hero{
+    min-height:550px;
+    background:
+    linear-gradient(rgba(30,10,20,.55),rgba(30,10,20,.55)),
+    url('https://images.unsplash.com/photo-1590736969955-71cc94901144?w=1600');
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    align-items:center;
+    padding:60px 10%;
+    color:white;
+}
+
+.hero-content{
+    max-width:600px;
+}
+
+.hero h1{
+    font-size:55px;
+    margin-bottom:20px;
+}
+
+.hero p{
+    font-size:19px;
+    line-height:1.7;
+    margin-bottom:25px;
+}
+
+.btn{
+    display:inline-block;
+    background:#d99a75;
+    color:white;
+    padding:13px 28px;
+    border:none;
+    border-radius:5px;
+    text-decoration:none;
+    cursor:pointer;
+    font-size:16px;
+}
+
+.btn:hover{
+    background:#a85e4c;
+}
+
+section{
+    padding:70px 8%;
+}
+
+.title{
+    text-align:center;
+    font-size:35px;
+    color:#4b2435;
+    margin-bottom:40px;
+}
+
+.about{
+    display:flex;
+    align-items:center;
+    gap:40px;
+    flex-wrap:wrap;
+}
+
+.about img{
+    width:100%;
+    max-width:480px;
+    height:330px;
+    object-fit:cover;
+    border-radius:12px;
+}
+
+.about-text{
+    flex:1;
+    min-width:250px;
+}
+
+.about-text h2{
+    color:#4b2435;
+    margin-bottom:15px;
+    font-size:30px;
+}
+
+.about-text p{
+    line-height:1.8;
+    margin-bottom:15px;
+}
+
+.services{
+    background:#f8eee9;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:white;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 4px 15px rgba(0,0,0,.1);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:20px;
+}
+
+.card h3{
+    color:#7b354c;
+    margin-bottom:10px;
+}
+
+.card p{
+    line-height:1.6;
+    margin-bottom:15px;
+}
+
+.price{
+    color:#b66b4d;
+    font-weight:bold;
+    font-size:19px;
+}
+
+.booking{
+    background:#4b2435;
+    color:white;
+}
+
+.booking .title{
+    color:white;
+}
+
+form{
+    max-width:600px;
+    margin:auto;
+    background:white;
+    padding:30px;
+    border-radius:12px;
+    color:#333;
+}
+
+input,select,textarea{
+    width:100%;
+    padding:13px;
+    margin:10px 0;
+    border:1px solid #ddd;
+    border-radius:5px;
+    font-size:15px;
+}
+
+textarea{
+    height:100px;
+}
+
+form button{
+    width:100%;
+}
+
+.gallery img{
+    width:100%;
+    height:260px;
+    object-fit:cover;
+    border-radius:10px;
+    transition:.3s;
+}
+
+.gallery img:hover{
+    transform:scale(1.04);
+}
+
+.reviews{
+    background:#f8eee9;
+}
+
+.review{
+    background:white;
+    padding:25px;
+    border-radius:10px;
+    text-align:center;
+}
+
+.review h3{
+    color:#7b354c;
+    margin-bottom:12px;
+}
+
+.contact{
+    text-align:center;
+    line-height:2;
+}
+
+footer{
+    background:#301622;
+    color:white;
+    text-align:center;
+    padding:25px;
+}
+
+@media(max-width:768px){
+    header{
+        flex-direction:column;
+        gap:15px;
+    }
+
+    nav{
+        display:flex;
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:12px;
+    }
+
+    nav a{
+        margin:0;
+    }
+
+    .hero h1{
+        font-size:38px;
+    }
+
+    .about{
+        flex-direction:column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">✂ Elegant Stitch</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#booking">Booking</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<!-- HOME -->
+
+<div class="hero" id="home">
+    <div class="hero-content">
+        <h1>Perfect Stitch, Perfect Style</h1>
+
+        <p>
+        Discover beautiful custom tailoring.
+        We turn your fashion dreams into reality
+        with creativity, quality and perfection.
+        </p>
+
+        <a href="#booking" class="btn">Book Appointment</a>
+    </div>
+</div>
+
+<!-- ABOUT -->
+
+<section id="about">
+
+    <h2 class="title">About Our Studio</h2>
+
+    <div class="about">
+
+        <img src="https://images.unsplash.com/photo-1590736969955-71cc94901144?w=900">
+
+        <div class="about-text">
+
+            <h2>We Create Your Perfect Look</h2>
+
+            <p>
+            Welcome to Elegant Stitch, your trusted
+            tailoring studio. We specialize in custom
+            stitching, fashionable designs and perfect fitting.
+            </p>
+
+            <p>
+            Our goal is to make every outfit special
+            through creativity, quality materials and
+            professional craftsmanship.
+            </p>
+
+            <a href="#services" class="btn">Explore Services</a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SERVICES -->
+
+<section class="services" id="services">
+
+    <h2 class="title">Our Tailoring Services</h2>
+
+    <div class="grid">
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1598554747436-c9293d6a588f?w=700">
+            <div class="card-content">
+                <h3>Women's Tailoring</h3>
+                <p>Beautiful dresses, kurtis and custom outfits.</p>
+                <div class="price">Starting ₹499</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1598033129183-c4f50c736f10?w=700">
+            <div class="card-content">
+                <h3>Men's Tailoring</h3>
+                <p>Formal shirts, trousers and stylish suits.</p>
+                <div class="price">Starting ₹399</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1596704017254-975d5f2f2d8b?w=700">
+            <div class="card-content">
+                <h3>Blouse Stitching</h3>
+                <p>Traditional, designer and modern blouse designs.</p>
+                <div class="price">Starting ₹599</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=700">
+            <div class="card-content">
+                <h3>Kids Wear</h3>
+                <p>Comfortable and attractive clothing for kids.</p>
+                <div class="price">Starting ₹299</div>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- GALLERY -->
+
+<section id="gallery">
+
+    <h2 class="title">Our Fashion Gallery</h2>
+
+    <div class="grid gallery">
+
+        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=700">
+
+        <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=700">
+
+        <img src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=700">
+
+        <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=700">
+
+    </div>
+
+</section>
+
+<!-- BOOKING -->
+
+<section class="booking" id="booking">
+
+    <h2 class="title">Book Your Appointment</h2>
+
+    <form id="bookingForm">
+
+        <input type="text" placeholder="Your Full Name" required>
+
+        <input type="tel" placeholder="Mobile Number" required>
+
+        <input type="email" placeholder="Email Address">
+
+        <select required>
+            <option value="">Select Service</option>
+            <option>Women's Tailoring</option>
+            <option>Men's Tailoring</option>
+            <option>Blouse Stitching</option>
+            <option>Kids Wear</option>
+            <option>Custom Design</option>
+        </select>
+
+        <input type="date" required>
+
+        <textarea placeholder="Describe your design requirements"></textarea>
+
+        <button class="btn" type="submit">
+            Confirm Booking
+        </button>
+
+    </form>
+
+</section>
+
+<!-- REVIEWS -->
+
+<section class="reviews">
+
+    <h2 class="title">Customer Reviews</h2>
+
+    <div class="grid">
+
+        <div class="review">
+            <h3>⭐⭐⭐⭐⭐</h3>
+            <p>"Beautiful stitching and perfect fitting. Excellent service!"</p>
+            <br>
+            <b>- Priya</b>
+        </div>
+
+        <div class="review">
+            <h3>⭐⭐⭐⭐⭐</h3>
+            <p>"Amazing blouse designs and very professional work."</p>
+            <br>
+            <b>- Anjali</b>
+        </div>
+
+        <div class="review">
+            <h3>⭐⭐⭐⭐⭐</h3>
+            <p>"Good quality and stylish custom dresses."</p>
+            <br>
+            <b>- Sneha</b>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+
+    <h2 class="title">Contact Us</h2>
+
+    <h3>✂ Elegant Stitch Tailoring Studio</h3>
+
+    <p>📍 Your City, India</p>
+    <p>📞 +91 98765 43210</p>
+    <p>✉ elegantstitch@example.com</p>
+
+    <br>
+
+    <a href="#booking" class="btn">Book Now</a>
+
+</section>
+
+<footer>
+
+    <p>© 2026 Elegant Stitch | All Rights Reserved</p>
+
+    <p>Designed with ❤️ for Fashion Lovers</p>
+
+</footer>
+
+<script>
+
+document.getElementById("bookingForm")
+.addEventListener("submit",function(event){
+
+    event.preventDefault();
+
+    alert("Thank you! Your appointment request has been submitted successfully.");
+
+    this.reset();
+
+});
+
+</script>
+
+</body>
+</html>
